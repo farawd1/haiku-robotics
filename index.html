@@ -18,18 +18,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Onest:wght@400;700&display=swap">
 <style>
-/* Ink and paper come from the team's banner. The one accent is the steel blue of a real swallow's back.
+/* Ink and paper come from the team's banner. No other colours; red and blue exist only as alliances in the game.
    Body text uses three sizes only: heading, body, small. The hero word is the exception. */
 :root {
   color-scheme: dark;
-  --bg: #07080b; --ink: #efe5d0; --muted: #a8a294; --line: #2a2b30; --blue-sky: #1f3df2;
+  --bg: #07080b; --ink: #efe5d0; --muted: #a8a294; --line: #2a2b30;
   --panel: #0d0e12; --ink2: #a8a294; --tan: #b9a482; --paper: #f6eedd; --metal: #d6cab2; --dark: #34363d; --red: #ee5a45; --blue: #5f8bff;
-  --heading: clamp(2.25rem, 5.6vw, 5.5rem); --body: 1.125rem; --small: .9375rem;
+  --heading: clamp(1.75rem, 3vw, 2.75rem); --body: 1.125rem; --small: .9375rem;
   --display: "Montserrat", "Arial Black", system-ui, sans-serif;
   --text: "Onest", "Segoe UI", system-ui, sans-serif;
   --ease: cubic-bezier(.22, 1, .36, 1);
   --gut: max(clamp(16px, 4vw, 64px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
-  --gap: clamp(72px, 11vw, 176px);
+  --gap: clamp(64px, 9vw, 136px);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -37,7 +37,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--body
 a, button, summary { -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
-h2 { font: 900 var(--heading)/.98 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+h2 { font: 900 var(--heading)/1.1 var(--display); letter-spacing: -.02em; text-wrap: balance; }
 h3 { font: 700 var(--body)/1.4 var(--text); }
 p { max-width: 58ch; text-wrap: pretty; }
 a { color: inherit; }
@@ -55,7 +55,6 @@ section { padding: var(--gap) var(--gut); }
 
 /* Hero */
 .hero { position: relative; min-height: 100svh; padding: 0; overflow: hidden; display: flex; flex-direction: column; isolation: isolate; }
-#silk { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 20px var(--gut); }
 .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; font: 900 1.5rem/1 var(--display); letter-spacing: -.03em; text-decoration: none; }
 .brand svg { width: 40px; height: 40px; }
@@ -65,37 +64,29 @@ section { padding: var(--gap) var(--gut); }
 .stage { position: relative; flex: 1; display: grid; place-items: center; }
 h1 { font: 900 min(30.5vw, 74svh)/.76 var(--display); letter-spacing: -.055em; text-transform: uppercase; white-space: nowrap; user-select: none; margin-left: -.05em; }
 h1 span { display: inline-block; }
-#bird { position: absolute; left: 50%; top: 50%; width: min(58vw, 80svh); aspect-ratio: 1; margin: calc(min(58vw, 80svh) / -2.05) 0 0 calc(min(58vw, 80svh) / -2.6); --a: #4767ff; --b: #2f50f7; --c: #1f3ad0; --d: #13268f; pointer-events: none; filter: drop-shadow(0 24px 28px rgba(7, 8, 11, .45)); }
+#bird { position: absolute; left: 50%; top: 50%; width: min(58vw, 80svh); aspect-ratio: 1; margin: calc(min(58vw, 80svh) / -2.05) 0 0 calc(min(58vw, 80svh) / -2.6); --a: #d3b78f; --b: #bd9d72; --c: #a5865d; --d: #7d6342; pointer-events: none; filter: drop-shadow(0 18px 20px rgba(7, 8, 11, .5)); }
 .base { position: relative; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; padding: 0 var(--gut) clamp(24px, 4vw, 56px); }
 .base p { flex: 1 1 280px; max-width: 42ch; }
 
-/* About: the logo is assembled facet by facet as the page scrolls */
-.about { background: var(--blue-sky); padding: 0; height: 230vh; }
-.pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; padding: clamp(48px, 7vw, 104px) var(--gut); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
-.pin h2, .pin .copy2 { position: relative; z-index: 1; }
-.pin h2 { max-width: 9ch; }
-.copy2 { display: grid; gap: 16px; max-width: 46ch; }
-#fold { position: absolute; right: 2vw; top: 50%; width: min(62vw, 104svh); aspect-ratio: 1; transform: translateY(-50%); }
-
-/* Mentors */
+/* Two-column text sections: title left, content right */
+.row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px clamp(32px, 6vw, 96px); align-items: start; }
+.row > div { display: grid; gap: 20px; }
 .mentors { background: var(--ink); color: var(--bg); }
-.mentors p { margin-top: 32px; }
-.years { margin-top: clamp(48px, 7vw, 104px); }
-.yr { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 32px; align-items: start; padding: 28px 0; border-top: 2px solid var(--bg); }
-.yr h3 { font: 900 var(--heading)/.86 var(--display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-.yr li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; padding: 10px 0; }
-.yr li + li { border-top: 1px solid rgba(7, 8, 11, .2); }
-.yr li:first-child { padding-top: 0; }
+.years { margin-top: 24px; }
+.yr { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 0 24px; padding: 14px 0; border-top: 1px solid var(--bg); }
+.yr h3 { font-variant-numeric: tabular-nums; }
+.yr li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; padding-bottom: 6px; }
+.yr li b { font-weight: 400; }
+.yr li span { color: #5c574b; }
 
 /* Game */
 .play { padding-left: 0; padding-right: 0; padding-bottom: clamp(48px, 7vw, 104px); }
-.intro { padding: 0 var(--gut); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 6vw, 96px); align-items: end; }
-.intro div { display: grid; gap: 16px; }
+.play .row { padding: 0 var(--gut); }
 .arena { position: relative; margin-top: clamp(40px, 6vw, 88px); height: min(88vh, 60vw); height: min(88svh, 60vw); background: var(--panel); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline-offset: -4px; }
 .arena.playing { touch-action: none; }
 .arena canvas { width: 100%; height: 100%; }
 .score { position: absolute; inset: 24px var(--gut) auto; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; pointer-events: none; font-variant-numeric: tabular-nums; }
-.score .r, .score .b { font: 900 var(--heading)/.86 var(--display); letter-spacing: -.05em; }
+.score .r, .score .b { font: 900 clamp(2.25rem, 5vw, 4.5rem)/.86 var(--display); letter-spacing: -.05em; }
 .score .r { color: var(--red); } .score .b { color: var(--blue); text-align: right; }
 .score .t { display: grid; justify-items: center; text-align: center; font-size: var(--small); line-height: 1.4; }
 .score .t b { font-size: var(--body); }
@@ -104,32 +95,12 @@ h1 span { display: inline-block; }
 .overlay p { max-width: 40ch; }
 .stick { position: absolute; z-index: 4; width: 92px; height: 92px; margin: -46px 0 0 -46px; border: 2px solid var(--ink); border-radius: 50%; pointer-events: none; }
 .stick i { position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px; border-radius: 50%; background: var(--ink); }
-.phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(16px, 2vw, 32px); padding: 32px var(--gut) 0; }
-.phases > div { position: relative; padding-top: 20px; }
-.phases > div::before, .phases > div::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 4px; background: var(--line); }
-.phases > div::after { background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--k, 0)); }
-.phases p { color: var(--muted); margin-top: 4px; }
-
 /* Partners */
-.partners { background: var(--blue-sky); }
-.partners > p { margin-top: 32px; }
-.cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px clamp(32px, 6vw, 96px); margin-top: clamp(56px, 8vw, 120px); }
-.cols h3 { padding-bottom: 16px; border-bottom: 2px solid var(--ink); }
-.cols li, details { border-bottom: 1px solid rgba(239, 229, 208, .4); }
-.cols li { padding: 16px 0; }
-summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; font-weight: 700; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: ""; flex: none; width: 14px; height: 14px; margin-top: 7px; background: linear-gradient(currentColor, currentColor) 50% / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) 50% / 2px 100% no-repeat; transition: transform .2s var(--ease); }
-details[open] summary::after { transform: rotate(45deg); }
-details p { padding: 0 40px 24px 0; }
-
+.partners { background: var(--ink); color: var(--bg); }
 /* Contact */
-.contact { position: relative; overflow: hidden; min-height: 92svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 32px; isolation: isolate; }
-.contact > svg { position: absolute; z-index: -1; right: -8vw; top: 50%; width: min(64vw, 100svh); aspect-ratio: 1; transform: translateY(-50%); }
-.contact h2 { max-width: 8ch; }
-.contact p { max-width: 34ch; }
-.copy { min-height: 44px; padding: 0; font: 400 var(--body)/1 var(--text); color: var(--ink); background: none; border: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; cursor: pointer; }
-.copy:hover { text-decoration-thickness: 2px; }
+.contact a { display: inline-block; font: 900 clamp(2.25rem, 8.5vw, 8rem)/1 var(--display); letter-spacing: -.04em; text-decoration: none; }
+.contact a:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+.contact h2 { margin-bottom: 24px; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 24px var(--gut) calc(24px + env(safe-area-inset-bottom, 0px)); font-size: var(--small); color: var(--muted); border-top: 1px solid var(--line); }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -138,8 +109,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, summary::after { transition: none; }
-  .about { height: auto; } .pin { position: relative; }
+  .btn { transition: none; }
 }
 @media (max-width: 800px) {
   .bar { flex-wrap: wrap; padding-block: 12px; }
@@ -148,33 +118,23 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   #bird { width: 76vw; margin: -64vw 0 0 -32vw; }
   .stage { padding-top: 34vw; } #bird { top: calc(50% + 17vw); }
   .base { flex-direction: column; align-items: stretch; } .base p { flex: none; }
-  .about { height: auto; }
-  .pin { position: relative; height: auto; min-height: 0; padding-block: var(--gap); gap: 24px; }
-  #fold { position: relative; right: auto; top: auto; width: 100%; transform: none; }
-  .yr, .intro, .cols, .phases { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: minmax(0, 1fr); }
   .yr li { grid-template-columns: minmax(0, 1fr); }
   .arena { height: min(84svh, 128vw); }
   .overlay .btn { width: 100%; }
-  .phases { gap: 28px; }
-  .contact { justify-content: flex-end; min-height: 100svh; }
-  .contact > svg { width: 108vw; right: -14vw; top: 8vw; transform: none; }
-  .contact .btn { width: 100%; }
-}
-@media (max-width: 800px) and (orientation: landscape), (max-height: 480px) {
-  .about { height: auto; } .pin { position: relative; height: auto; min-height: 0; }
+  .yr { grid-template-columns: 3.5rem minmax(0, 1fr); gap: 0 16px; }
+  .yr li { padding-bottom: 12px; }
 }
 @media (max-height: 480px) and (min-width: 560px) {
   h1 { font-size: min(30.5vw, 50svh); }
   .bar { padding-block: 8px; flex-wrap: nowrap; } .bar nav { width: auto; }
   .stage { padding-top: 0; } #bird { top: 50%; width: 72svh; margin: -36svh 0 0 -26svh; }
   .base { flex-direction: row; align-items: end; }
-  #fold { position: absolute; right: 2vw; top: 50%; width: 42vw; transform: translateY(-50%); } .copy2 { max-width: 46vw; }
 }
 </style>
 </head>
 <body>
 <header class="hero" id="top">
-  <canvas id="silk" aria-hidden="true"></canvas>
   <div class="bar">
     <a class="brand" href="#top"><svg class="sw" viewBox="90 80 1050 1090" aria-hidden="true"><path class="fa" data-f="ul" d="M626,93 C745,165 920,320 931,512 L926,519 C870,465 815,410 780,360 C750,312 728,270 712,232 C692,185 660,135 626,93Z"/><path class="fd" data-f="ud" d="M712,232 C728,270 750,312 780,360 C815,410 870,465 926,519 L903,551 C860,555 810,550 771,545 C750,500 748,440 744,390 C740,330 730,280 712,232Z"/><path class="fa" data-f="ll" d="M101,491 C250,455 440,460 540,487 C640,515 700,540 771,545 C810,553 860,555 903,551 C850,585 790,605 745,628 C715,645 705,660 692,681 L664,650 C620,590 520,540 400,520 C330,505 260,495 195,489 C160,488 130,490 101,491Z"/><path class="fc" data-f="lt" d="M195,489 C260,495 330,505 400,520 C520,540 620,590 664,650 C560,650 480,610 400,570 C330,535 260,510 195,489Z"/><path class="fd" data-f="bs" d="M903,551 C850,585 790,605 745,628 C715,645 705,660 692,681 C670,725 630,790 597,835 C620,815 640,800 664,789 C740,720 850,620 903,551Z"/><path class="fb" data-f="bb" d="M664,789 C780,730 890,735 980,650 C1030,600 1045,530 1085,487 C1100,475 1112,468 1126,462 L1088,461 C1040,470 960,520 903,551 C850,620 740,720 664,789Z"/><path class="fa" data-f="hd" d="M931,512 C960,465 1000,450 1030,450 C1055,450 1070,455 1088,461 C1040,470 960,520 903,551Z"/><path class="fa" data-f="tl" d="M692,681 C650,730 580,760 455,840 C340,910 240,990 170,1087 C260,990 350,915 440,872 C480,840 540,830 597,835 C630,790 670,725 692,681Z"/><path class="fc" data-f="tt" d="M440,872 C480,840 540,830 597,835 C620,815 640,800 664,789 C610,835 560,890 500,950 C430,1030 370,1100 311,1155 C390,1070 450,1000 475,955 C495,920 510,890 503,868 C495,858 465,864 440,872Z"/></svg>haiku.robotics</a>
     <nav aria-label="Разделы"><a href="#about">О нас</a><a href="#game">Игра</a><a href="#partners">Партнёрам</a><a href="#contact">Контакты</a></nav>
@@ -184,40 +144,43 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     <svg class="sw" id="bird" viewBox="90 80 1050 1090" aria-hidden="true"><g data-w="up"><path class="fa" data-f="ul" d="M626,93 C745,165 920,320 931,512 L926,519 C870,465 815,410 780,360 C750,312 728,270 712,232 C692,185 660,135 626,93Z"/><path class="fd" data-f="ud" d="M712,232 C728,270 750,312 780,360 C815,410 870,465 926,519 L903,551 C860,555 810,550 771,545 C750,500 748,440 744,390 C740,330 730,280 712,232Z"/></g><path class="fa" data-f="tl" d="M692,681 C650,730 580,760 455,840 C340,910 240,990 170,1087 C260,990 350,915 440,872 C480,840 540,830 597,835 C630,790 670,725 692,681Z"/><path class="fc" data-f="tt" d="M440,872 C480,840 540,830 597,835 C620,815 640,800 664,789 C610,835 560,890 500,950 C430,1030 370,1100 311,1155 C390,1070 450,1000 475,955 C495,920 510,890 503,868 C495,858 465,864 440,872Z"/><path class="fb" data-f="bb" d="M664,789 C780,730 890,735 980,650 C1030,600 1045,530 1085,487 C1100,475 1112,468 1126,462 L1088,461 C1040,470 960,520 903,551 C850,620 740,720 664,789Z"/><g data-w="lo"><path class="fa" data-f="ll" d="M101,491 C250,455 440,460 540,487 C640,515 700,540 771,545 C810,553 860,555 903,551 C850,585 790,605 745,628 C715,645 705,660 692,681 L664,650 C620,590 520,540 400,520 C330,505 260,495 195,489 C160,488 130,490 101,491Z"/><path class="fc" data-f="lt" d="M195,489 C260,495 330,505 400,520 C520,540 620,590 664,650 C560,650 480,610 400,570 C330,535 260,510 195,489Z"/></g><path class="fd" data-f="bs" d="M903,551 C850,585 790,605 745,628 C715,645 705,660 692,681 C670,725 630,790 597,835 C620,815 640,800 664,789 C740,720 850,620 903,551Z"/><path class="fa" data-f="hd" d="M931,512 C960,465 1000,450 1030,450 C1055,450 1070,455 1088,461 C1040,470 960,520 903,551Z"/></svg>
   </div>
   <div class="base">
-    <p>Команда FTC №&nbsp;24693 из РФМШ, Алматы. Это наш первый сезон, и наша цель на него: чемпионат мира.</p>
-    <a class="btn" href="https://www.instagram.com/ftc_haiku" target="_blank" rel="noopener">Написать нам в Instagram</a>
+    <p>Команда FTC №&nbsp;24693<br>РФМШ, Алматы</p>
+    <a class="btn" href="https://www.instagram.com/ftc_haiku" target="_blank" rel="noopener">Написать в Instagram</a>
   </div>
 </header>
 
 <main>
-  <section class="about" id="about">
-    <div class="pin">
-      <h2>Новички без скидок на дебют</h2>
-      <svg class="sw" id="fold" viewBox="90 80 1050 1090" role="img" aria-label="Логотип haiku.robotics: ласточка, сложенная из девяти граней"><path class="fa" data-f="ul" d="M626,93 C745,165 920,320 931,512 L926,519 C870,465 815,410 780,360 C750,312 728,270 712,232 C692,185 660,135 626,93Z"/><path class="fd" data-f="ud" d="M712,232 C728,270 750,312 780,360 C815,410 870,465 926,519 L903,551 C860,555 810,550 771,545 C750,500 748,440 744,390 C740,330 730,280 712,232Z"/><path class="fa" data-f="ll" d="M101,491 C250,455 440,460 540,487 C640,515 700,540 771,545 C810,553 860,555 903,551 C850,585 790,605 745,628 C715,645 705,660 692,681 L664,650 C620,590 520,540 400,520 C330,505 260,495 195,489 C160,488 130,490 101,491Z"/><path class="fc" data-f="lt" d="M195,489 C260,495 330,505 400,520 C520,540 620,590 664,650 C560,650 480,610 400,570 C330,535 260,510 195,489Z"/><path class="fd" data-f="bs" d="M903,551 C850,585 790,605 745,628 C715,645 705,660 692,681 C670,725 630,790 597,835 C620,815 640,800 664,789 C740,720 850,620 903,551Z"/><path class="fb" data-f="bb" d="M664,789 C780,730 890,735 980,650 C1030,600 1045,530 1085,487 C1100,475 1112,468 1126,462 L1088,461 C1040,470 960,520 903,551 C850,620 740,720 664,789Z"/><path class="fa" data-f="hd" d="M931,512 C960,465 1000,450 1030,450 C1055,450 1070,455 1088,461 C1040,470 960,520 903,551Z"/><path class="fa" data-f="tl" d="M692,681 C650,730 580,760 455,840 C340,910 240,990 170,1087 C260,990 350,915 440,872 C480,840 540,830 597,835 C630,790 670,725 692,681Z"/><path class="fc" data-f="tt" d="M440,872 C480,840 540,830 597,835 C620,815 640,800 664,789 C610,835 560,890 500,950 C430,1030 370,1100 311,1155 C390,1070 450,1000 475,955 C495,920 510,890 503,868 C495,858 465,864 440,872Z"/></svg>
-      <div class="copy2">
-        <p>Мы учимся в Республиканской физико-математической школе. Турнирного опыта у нас ноль, и мы этого не скрываем. Зато за плечами физмат-школа, а рядом наставники, которые уже выигрывали.</p>
-        <p>Почему хайку? В трёх строках нет ничего лишнего, и робота мы хотим построить таким же. Ласточка летает быстро и поворачивает точно. От робота нам нужно то же самое.</p>
+  <section id="about">
+    <div class="row">
+      <h2>О команде</h2>
+      <div>
+        <p>Мы учимся в Республиканской физико-математической школе в Алматы. Сами проектируем робота, собираем его и пишем код.</p>
+        <p>Это наш первый сезон в FTC. Хотим пройти на чемпионат Казахстана, а оттуда на чемпионат мира в Хьюстоне.</p>
       </div>
     </div>
   </section>
 
   <section class="mentors" id="mentors">
-    <h2>Нас ведут чемпионы, команда Bolt.m3</h2>
-    <p>Bolt.m3 из Алматы выступает в FTC с 2022 года под номером 22801. За это время у них десять наград. Теперь они учат нас строить робота.</p>
-    <div class="years" aria-label="Награды Bolt.m3">
+    <div class="row">
+      <h2>Нас учит Bolt.m3</h2>
+      <div>
+        <p>Bolt.m3 тоже из Алматы, номер 22801. Играют в FTC с 2022 года, были на турнирах в Хьюстоне и Сиднее. Вот их награды:</p>
+        <div class="years">
       <div class="yr"><h3>2026</h3><ul><li><b>Connect Award, 2-е место</b><span>Центральная Азия</span></li></ul></div>
       <div class="yr"><h3>2025</h3><ul><li><b>Connect Award Winner</b><span>Спрингфилд</span></li><li><b>Motivate Award</b><span>Центральная Азия</span></li></ul></div>
       <div class="yr"><h3>2024</h3><ul><li><b>Inspire Award Winner</b><span>Центральная Азия</span></li><li><b>Motivate Award Finalist</b><span>Хьюстон, чемпионат мира</span></li><li><b>Winning Alliance</b><span>Digital Ministry Cup</span></li></ul></div>
       <div class="yr"><h3>2023</h3><ul><li><b>Connect Award Winner</b><span>Сидней</span></li><li><b>Inspire Award Finalist</b><span>Сидней</span></li><li><b>Think Award Finalist</b><span>Сидней</span></li><li><b>Design Award</b><span>Центральная Азия</span></li></ul></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="play" id="game">
-    <div class="intro">
-      <h2>Сядьте за пульт и сыграйте матч FTC</h2>
+    <div class="row">
+      <h2>Матч FTC за минуту</h2>
       <div>
-        <p>FIRST Tech Challenge: международные соревнования роботов для школьников 7&#8211;12 классов. Каждый сентябрь выходит новая задача, и команда сама придумывает, строит и программирует робота.</p>
-        <p>На поле 3,66 на 3,66 метра выезжают два альянса по два робота. Матч длится две с половиной минуты. У нас он короче: 60 секунд, один на один.</p>
+        <p>FIRST Tech Challenge проводят для школьников 7&#8211;12 классов. В сентябре объявляют задание, к зиме команды строят под него робота и едут на турниры. В настоящем матче четыре робота и две с половиной минуты.</p>
+        <p>Здесь роботов два. Первые 10 секунд ваш едет сам, и кубик стоит 2 очка. Потом рулите вы, кубик стоит 1. Если к концу вернётесь в красный квадрат, получите ещё 3.</p>
       </div>
     </div>
     <div class="arena" id="arena" tabindex="0" aria-label="Игра: управляйте красным роботом клавишами WASD или стрелками">
@@ -228,49 +191,29 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
         <span class="b" id="sb">0</span>
       </div>
       <div class="overlay" id="overlay">
-        <h3 id="ov-title">Вы за красных</h3>
-        <p id="ov-text">Клавиши WASD или стрелки. Везите кубики в красную корзину быстрее синего робота. За раз робот берёт до трёх.</p>
+        <h3 id="ov-title">Вы красный робот</h3>
+        <p id="ov-text">Управление: WASD или стрелки. Возите кубики в красную корзину, за раз можно взять три.</p>
         <button class="btn" id="play" type="button">Начать матч</button>
       </div>
       <div class="stick" id="stick" hidden><i></i></div>
     </div>
-    <div class="phases">
-      <div id="p0"><h3>Автономный период</h3><p>Робот едет сам, по программе и датчикам. Кубик стоит 2 очка вместо одного.</p></div>
-      <div id="p1"><h3>Управление пилотами</h3><p>Пилоты берут геймпады. В настоящем матче на это две минуты, у вас 40 секунд.</p></div>
-      <div id="p2"><h3>Финал</h3><p>Вернитесь на базу, красный квадрат в углу. За это дают 3 очка.</p></div>
-    </div>
   </section>
 
   <section class="partners" id="partners">
-    <h2>Помогите новой команде построить робота</h2>
-    <p>Часть важных комплектующих мы уже купили на свои деньги. Но для более масштабных и эффективных решений и проектов команде всё ещё нужна поддержка.</p>
-    <div class="cols">
+    <div class="row">
+      <h2>Партнёрам</h2>
       <div>
-        <h3>На что уходят деньги</h3>
-        <ul>
-          <li>Регистрация команды в FIRST</li>
-          <li>Контроллер, моторы, датчики</li>
-          <li>Профиль, крепёж, пластик для 3D&#8209;печати</li>
-          <li>Поездки на турниры</li>
-          <li>Форма команды</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Что спрашивают партнёры</h3>
-        <details open><summary>Что получит партнёр?</summary><p>Логотип на роботе и на форме команды, упоминания в нашем Instagram и в инженерном журнале, который читают судьи на турнирах.</p></details>
-        <details><summary>Команда новая. Почему ей можно доверять?</summary><p>За нами РФМШ и наставники из Bolt.m3 с опытом чемпионата мира. В конце сезона мы присылаем партнёрам отчёт: на что ушли деньги и каких результатов мы добились.</p></details>
-        <details><summary>Можно помочь не деньгами?</summary><p>Да. Нам пригодятся детали и инструменты, 3D-печать, доступ к станкам и консультации инженеров.</p></details>
+        <p>Часть важных комплектующих мы уже купили на свои деньги. Но для более масштабных и эффективных решений и проектов команде всё ещё нужна поддержка.</p>
+        <p>Деньги идут на регистрацию в FIRST, электронику и моторы, профиль и крепёж, пластик для 3D&#8209;печати, поездки на турниры и форму. Пригодятся и детали, инструменты, доступ к станкам.</p>
+        <p>Логотип партнёра мы поставим на робота и на форму, расскажем о нём в Instagram и в инженерном журнале. В конце сезона пришлём отчёт о расходах.</p>
       </div>
     </div>
   </section>
 </main>
 
 <section class="contact" id="contact">
-  <svg class="sw" viewBox="90 80 1050 1090" aria-hidden="true"><path class="fa" data-f="ul" d="M626,93 C745,165 920,320 931,512 L926,519 C870,465 815,410 780,360 C750,312 728,270 712,232 C692,185 660,135 626,93Z"/><path class="fd" data-f="ud" d="M712,232 C728,270 750,312 780,360 C815,410 870,465 926,519 L903,551 C860,555 810,550 771,545 C750,500 748,440 744,390 C740,330 730,280 712,232Z"/><path class="fa" data-f="ll" d="M101,491 C250,455 440,460 540,487 C640,515 700,540 771,545 C810,553 860,555 903,551 C850,585 790,605 745,628 C715,645 705,660 692,681 L664,650 C620,590 520,540 400,520 C330,505 260,495 195,489 C160,488 130,490 101,491Z"/><path class="fc" data-f="lt" d="M195,489 C260,495 330,505 400,520 C520,540 620,590 664,650 C560,650 480,610 400,570 C330,535 260,510 195,489Z"/><path class="fd" data-f="bs" d="M903,551 C850,585 790,605 745,628 C715,645 705,660 692,681 C670,725 630,790 597,835 C620,815 640,800 664,789 C740,720 850,620 903,551Z"/><path class="fb" data-f="bb" d="M664,789 C780,730 890,735 980,650 C1030,600 1045,530 1085,487 C1100,475 1112,468 1126,462 L1088,461 C1040,470 960,520 903,551 C850,620 740,720 664,789Z"/><path class="fa" data-f="hd" d="M931,512 C960,465 1000,450 1030,450 C1055,450 1070,455 1088,461 C1040,470 960,520 903,551Z"/><path class="fa" data-f="tl" d="M692,681 C650,730 580,760 455,840 C340,910 240,990 170,1087 C260,990 350,915 440,872 C480,840 540,830 597,835 C630,790 670,725 692,681Z"/><path class="fc" data-f="tt" d="M440,872 C480,840 540,830 597,835 C620,815 640,800 664,789 C610,835 560,890 500,950 C430,1030 370,1100 311,1155 C390,1070 450,1000 475,955 C495,920 510,890 503,868 C495,858 465,864 440,872Z"/></svg>
-  <h2>Напишите нам</h2>
-  <p>Ответим в Instagram и пришлём презентацию команды.</p>
-  <a class="btn" href="https://www.instagram.com/ftc_haiku" target="_blank" rel="noopener">Написать нам в Instagram</a>
-  <button class="copy" type="button" aria-live="polite">Скопировать @ftc_haiku</button>
+  <h2>Пишите нам в Instagram</h2>
+  <a href="https://www.instagram.com/ftc_haiku" target="_blank" rel="noopener">@ftc_haiku</a>
 </section>
 <footer>
   <span>haiku.robotics, FTC №&nbsp;24693, РФМШ, Алматы</span>
@@ -289,37 +232,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
   var hasIO = 'IntersectionObserver' in window;
   function watch(el, cb) { if (!hasIO) { cb(true); return; } new IntersectionObserver(function (es) { cb(es[0].isIntersecting); }, { threshold: 0.02 }).observe(el); }
-
-  var cp = $('.copy');
-  cp.addEventListener('click', function () {
-    var say = function (m) { cp.textContent = m; setTimeout(function () { cp.textContent = 'Скопировать @ftc_haiku'; }, 1800); };
-    try { navigator.clipboard.writeText('@ftc_haiku').then(function () { say('Скопировано'); }, function () { say('Не вышло, ник: @ftc_haiku'); }); } catch (e) { say('Не вышло, ник: @ftc_haiku'); }
-  });
-
-  /* ---------- Silk: slow folds behind the wordmark ---------- */
-  (function () {
-    var c = $('#silk'), x = c.getContext('2d'), W = 0, H = 0, on = true;
-    var bands = [0.18, 0.36, 0.52, 0.68, 0.84].map(function (y, i) { return { y: y, k: 0.5 + i * 0.17, s: 0.11 + i * 0.03, ph: i * 1.7 }; });
-    function size() { var d = Math.min(devicePixelRatio || 1, 1.5); W = c.clientWidth; H = c.clientHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); draw(0); }
-    function draw(t) {
-      x.clearRect(0, 0, W, H);
-      bands.forEach(function (b) {
-        [90, 46, 14].forEach(function (lw, j) {
-          x.beginPath();
-          for (var i = 0; i <= 40; i++) {
-            var u = i / 40, px = u * W;
-            var py = b.y * H + Math.sin(u * b.k * 3.1 + t * b.s + b.ph) * H * 0.11 + Math.sin(u * 5.3 - t * b.s * 0.7 + b.ph * 2) * H * 0.04 - u * H * 0.16 + mx * 18;
-            if (i) x.lineTo(px, py); else x.moveTo(px, py);
-          }
-          x.strokeStyle = 'rgba(234,223,200,' + (0.013 + j * 0.008) + ')'; x.lineWidth = lw * (W / 1400 + 0.35); x.lineCap = 'round'; x.stroke();
-        });
-      });
-    }
-    size(); addEventListener('resize', size);
-    watch(c, function (v) { on = v; });
-    if (!calm) (function loop(now) { if (on) draw(now / 1000); requestAnimationFrame(loop); })(0);
-  })();
-
 
   /* ---------- Hero swallow: the logo itself, wings folding along their real hinge lines ---------- */
   (function () {
@@ -344,27 +256,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
     })(t0);
   })();
 
-  /* ---------- About: facets fly in and lock together with scroll ---------- */
-  (function () {
-    if (calm) return;
-    var sec = $('#about'), svg = $('#fold'), parts = $$('path', svg);
-    var from = { ul: [260, -330, 70], ud: [-60, -420, -95], ll: [240, 420, 50], lt: [300, 560, -120], bs: [330, 420, 140], bb: [380, 130, -60], hd: [150, -430, 160], tl: [460, 280, 85], tt: [90, 330, -150] };
-    var mid = parts.map(function (p) { var b = p.getBBox(); return [b.x + b.width / 2, b.y + b.height / 2]; }), queued = false;
-    function draw() {
-      queued = false;
-      var r = sec.getBoundingClientRect(), vh = innerHeight, p;
-      if (r.bottom < 0 || r.top > vh) return;
-      if (r.height > vh * 1.8) p = (vh * 0.55 - r.top) / (r.height - vh + vh * 0.2);
-      else { var q = svg.getBoundingClientRect(); p = (vh - q.top) / (vh * 0.5 + q.height * 0.5); }
-      parts.forEach(function (el, i) {
-        var k = Math.max(0, Math.min(1, (p - i * 0.05) / 0.58)), e = Math.pow(1 - k, 3), f = from[el.getAttribute('data-f')];
-        el.setAttribute('transform', 'translate(' + (f[0] * e).toFixed(1) + ' ' + (f[1] * e).toFixed(1) + ') rotate(' + (f[2] * e).toFixed(1) + ' ' + mid[i][0].toFixed(0) + ' ' + mid[i][1].toFixed(0) + ')');
-      });
-    }
-    function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
-    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); draw();
-  })();
-
   /* ---------- 3D ---------- */
   var T = window.THREE, gl = false;
   try { var tc = document.createElement('canvas'); gl = !!(T && (tc.getContext('webgl') || tc.getContext('experimental-webgl'))); } catch (e) {}
@@ -374,7 +265,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   /* ---------- Game: drive the robot ---------- */
   (function () {
     var arena = $('#arena'), canvas = $('#gamecv'), overlay = $('#overlay'), playBtn = $('#play'), stick = $('#stick'), knob = stick.firstChild;
-    var clock = $('#clock'), phaseEl = $('#phase'), sr = $('#sr'), sb = $('#sb'), phEls = [$('#p0'), $('#p1'), $('#p2')];
+    var clock = $('#clock'), phaseEl = $('#phase'), sr = $('#sr'), sb = $('#sb');
     if (!gl) { arena.hidden = true; return; }
     var T_AUTO = 10, T_END = 50, T_ALL = 60, CAP = 3;
     var r = makeRenderer(canvas), scene = new T.Scene(), cam = new T.PerspectiveCamera(36, 1.6, 0.1, 100);
@@ -456,7 +347,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       sr.textContent = red.score; sb.textContent = blue.score;
       clock.textContent = fmt(T_ALL - t);
       phaseEl.textContent = state === 'idle' ? 'Готовы к старту' : state === 'over' ? 'Матч окончен' : p === 0 ? 'Автономный период' : p === 1 ? 'Управление за вами' : 'Финал: на базу';
-      phEls.forEach(function (el, i) { el.classList.toggle('on', state === 'play' && p === i); var a = [0, T_AUTO, T_END][i], z = [T_AUTO, T_END, T_ALL][i]; el.style.setProperty('--k', Math.max(0, Math.min(1, (t - a) / (z - a))).toFixed(3)); });
     }
     function finish() {
       state = 'over'; arena.classList.remove('playing'); stick.hidden = true; sticking = false; sv = [0, 0]; keys = {};
@@ -464,7 +354,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       var win = red.score > blue.score, tie = red.score === blue.score;
       if (red.score > best) { best = red.score; try { localStorage.setItem('haiku-best', best); } catch (e) {} }
       $('#ov-title').textContent = (tie ? 'Ничья' : win ? 'Победа' : 'Синие сильнее') + ' · ' + red.score + ' : ' + blue.score;
-      $('#ov-text').textContent = 'Ваш рекорд: ' + best + '. ' + (win ? 'Пилоты haiku.robotics одобряют.' : 'Попробуйте возить по три элемента за раз.');
+      $('#ov-text').textContent = 'Ваш рекорд: ' + best + '. ' + '';
       playBtn.textContent = 'Ещё раз'; overlay.hidden = false; ui();
     }
     function step(dt) {
@@ -495,7 +385,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       if (on) { var dt = Math.min(0.05, (now - last) / 1000); last = now; if (state === 'play') step(dt); render(now); } else last = now;
       requestAnimationFrame(loop);
     }
-    if (matchMedia('(pointer: coarse)').matches) $('#ov-text').textContent = 'Ведите пальцем по полю, робот поедет за ним. За раз он берёт до трёх элементов.';
+    if (matchMedia('(pointer: coarse)').matches) $('#ov-text').textContent = 'Ведите пальцем по полю. Возите кубики в красную корзину, за раз можно взять три.';
     function start() { reset(); t = 0; state = 'play'; overlay.hidden = true; arena.classList.add('playing'); try { arena.focus({ preventScroll: true }); } catch (e) {} ui(); }
     playBtn.addEventListener('click', start);
     var MOVE = { w: 1, a: 1, s: 1, d: 1, arrowup: 1, arrowdown: 1, arrowleft: 1, arrowright: 1 }, RU = { 'ц': 'w', 'ф': 'a', 'ы': 's', 'в': 'd' };
